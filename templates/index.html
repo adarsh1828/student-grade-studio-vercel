@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade Studio · Student Toolkit</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/main.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <div class="brand"><span class="logo">G</span><span>Grade Studio</span></div>
+    <span class="badge">Student toolkit</span>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div><div class="eyebrow">Academic workspace</div>
+      <h1>Student Grade Studio</h1>
+      <p>Predict grades, calculate GPA and create a downloadable marksheet.</p></div>
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+    <nav class="tabs" aria-label="Tools">
+      <button class="active" data-tab="predict">Predict grade</button>
+      <button data-tab="marks">Marks & GPA</button>
+      <button data-tab="cgpa">CGPA</button>
+      <button data-tab="sheet">Marksheet PDF</button>
+    </nav>
+    <section id="predict" class="panel">
+      <div class="grid">
+        <form id="prediction" class="card">
+          <div class="kicker">01 / Prediction</div><h2>Student details</h2>
+          <label>Weekly study time<select name="studytime">
+            <option value="1">Less than 2 hours</option><option value="2">2–5 hours</option>
+            <option value="3">5–10 hours</option><option value="4" selected>More than 10 hours</option>
+          </select></label>
+          <div class="fields">
+            <label>Winter Semester grade<input name="g1" type="number" min="0" max="20" step="any" value="12" required></label>
+            <label>Summer Semester grade<input name="g2" type="number" min="0" max="20" step="any" value="13" required></label>
+          </div>
+          <p class="muted">Enter grades on a 0–20 scale. The model uses the first two period grades in the original dataset.</p>
+          <button class="primary">Predict grade</button>
+        </form>
+        <aside class="result" aria-live="polite"><div class="kicker">Prediction result</div>
+          <h2 id="prediction-title">Your estimated grade</h2>
+          <div id="prediction-score" class="score">— <small>/ 20</small></div>
+          <div class="track"><div id="progress"></div></div>
+          <p id="prediction-note">Enter the details and select Predict grade.</p>
+        </aside>
+      </div>
+      <p class="footnote">Linear regression trained on 395 UCI Student Performance records. Test mean absolute error was 1.27 grade points. Actual grades may differ.</p>
+    </section>
+    <section id="marks" class="panel" hidden>
+      <div class="card"><div class="kicker">02 / Calculator</div><h2>Marks & semester GPA</h2>
+        <p class="muted">Enter subjects for one semester. The grading rules are editable.</p>
+        <div id="marks-editor"></div>
+      </div>
+    </section>
+    <section id="cgpa" class="panel" hidden>
+      <div class="card"><div class="kicker">03 / Calculator</div><h2>Cumulative GPA</h2>
+        <p class="muted">Enter each semester's SGPA and total credits.</p>
+        <label class="short">Maximum grade points<input id="cgpa-scale" type="number" min="1" max="100" value="10"></label>
+        <div class="table-wrap"><table><thead><tr><th>Semester</th><th>SGPA</th><th>Credits</th><th></th></tr></thead><tbody id="cgpa-rows"></tbody></table></div>
+        <div class="actions"><button id="add-term" class="secondary">+ Add semester</button><button id="calc-cgpa" class="primary">Calculate CGPA</button></div>
+        <div id="cgpa-result" class="summary" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="sheet" class="panel" hidden>
+      <div class="card"><div class="kicker">04 / Document</div><h2>Marksheet generator</h2>
+        <div class="fields">
+          <label>Student name<input id="student-name" maxlength="100" placeholder="Enter student name"></label>
+          <label>College / institution<input id="college" maxlength="100" placeholder="Optional"></label>
+          <label>Roll number<input id="roll" maxlength="100" placeholder="Optional"></label>
+        </div>
+        <div id="sheet-editor"></div>
+      </div>
+    </section>
+    <footer>Grade Studio · Academic calculations use credit-weighted grade points.</footer>
+  </main>
+  <template id="editor-template">
+    <div class="fields">
+      <label>Maximum grade points<input class="scale" type="number" min="1" max="100" value="10"></label>
+      <label>Grade points mode<select class="mode"><option value="marks">Calculate from marks</option><option value="points">Enter grade points</option></select></label>
+    </div>
+    <details class="rules"><summary>Edit college grading rules</summary>
+      <p class="muted">Example thresholds. Each minimum percentage and its grade points can be edited.</p>
+      <div class="table-wrap"><table><thead><tr><th>Minimum %</th><th>Grade points</th><th></th></tr></thead><tbody class="bands"></tbody></table></div>
+      <button class="secondary add-band" type="button">+ Add rule</button>
+    </details>
+    <div class="table-wrap"><table><thead class="subject-head"></thead><tbody class="subjects"></tbody></table></div>
+    <div class="actions">
+      <button class="secondary add-subject" type="button">+ Add subject</button>
+      <button class="primary calculate" type="button">Calculate results</button>
+    </div>
+    <div class="summary" aria-live="polite"></div>
+    <button class="primary download" type="button" hidden>Download marksheet PDF</button>
+    <p class="muted editor-note">SGPA and CGPA are credit-weighted. Example grading rules can be changed to match your college.</p>
+  </template>
+</body>
+</html>
